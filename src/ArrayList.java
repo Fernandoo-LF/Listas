@@ -75,6 +75,45 @@ public class ArrayList<E> implements Lista<E> {
         agregarFinal(e);
     }
 
+    @Override
+    public void agregarPosicion(E e, int posicion) {
+
+        if (posicion < 0 || posicion > indice) {
+            throw new IndexOutOfBoundsException();
+        }
+
+        if (posicion == 0) {
+            agregarInicio(e);
+            return;
+        }
+
+        if (posicion == indice) {
+            agregarFinal(e);
+            return;
+        }
+
+        if (indice >= datos.length - 1) {
+
+            Object[] aux = new Object[datos.length + datos.length / 2];
+
+            for (int i = 0; i < datos.length; i++) {
+                aux[i] = datos[i];
+            }
+
+            asegurarGC();
+
+            datos = aux;
+        }
+
+        for (int i = indice; i > posicion; i--) {
+            datos[i] = datos[i - 1];
+        }
+
+        datos[posicion] = e;
+
+        indice++;
+    }
+
     // Agrega un elemento al inicio de la lista.
     @Override
     public void agregarInicio(E e) {
