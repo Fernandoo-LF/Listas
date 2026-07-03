@@ -148,6 +148,31 @@ public class ArrayList<E> implements Lista<E> {
         indice++;
     }
 
+    @Override
+    public E eliminarElementoPosicion(int posicion) {
+
+        // Verifica que la posicion sea valida.
+        if (posicion < 0 || posicion >= indice) {
+            throw new IndexOutOfBoundsException();
+        }
+
+        @SuppressWarnings("unchecked")
+        E elemento = (E) datos[posicion];
+
+        // Recorre los elementos una posicion hacia la izquierda.
+        for (int i = posicion; i < indice - 1; i++) {
+            datos[i] = datos[i + 1];
+        }
+
+        // Elimina la referencia del ultimo elemento.
+        datos[indice - 1] = null;
+
+        // Disminuye el numero de elementos.
+        indice--;
+
+        return elemento;
+    }
+
     // Indica si la lista esta vacia.
     @Override
     public boolean esVacia() {
