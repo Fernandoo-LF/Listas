@@ -132,6 +132,31 @@ public class ArrayList<E> implements Lista<E> {
         asegurarGC();
     }
 
+    @Override
+    public E consultar(int posicion) {
+        if (posicion < 0 || posicion >= indice) {
+            throw new IndexOutOfBoundsException("Posicion invalida: " + posicion);
+        }
+
+        @SuppressWarnings("unchecked")
+        E elemento = (E) datos[posicion];
+
+        return elemento;
+    }
+
+    @Override
+    @SuppressWarnings("unchecked")
+    public E[] convertirArreglo() {
+
+        E[] arreglo = (E[]) new Object[indice];
+
+        for (int i = 0; i < indice; i++) {
+            arreglo[i] = (E) datos[i];
+        }
+
+        return arreglo;
+    }
+
     // Un Iterator : Permite recorrer la lista usando un Iterator.
     // Un Iterator es un objeto que permite recorrer una colección
     // elemento por elemento, sin necesidad de acceder directamente
