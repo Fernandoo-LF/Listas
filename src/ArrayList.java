@@ -12,7 +12,7 @@ public class ArrayList<E> implements Lista<E> {
     private int indice = 0;
 
     // Arreglo donde se almacenan los datos
-    private Object[] datos = null; 
+    private Object[] datos = null;
 
     // Constructor por defecto.
     // Crea una lista con tamanio inicial MAX.
@@ -67,6 +67,12 @@ public class ArrayList<E> implements Lista<E> {
 
         // Se incrementa el numero de elementos.
         indice++;
+    }
+
+    // Agrega un elemento al final de la lista.
+    @Override
+    public void agregarElemento(E e) {
+        agregarFinal(e);
     }
 
     // Agrega un elemento al inicio de la lista.
@@ -126,17 +132,17 @@ public class ArrayList<E> implements Lista<E> {
         asegurarGC();
     }
 
-    //Un Iterator : Permite recorrer la lista usando un Iterator.
-        // Un Iterator es un objeto que permite recorrer una colección
+    // Un Iterator : Permite recorrer la lista usando un Iterator.
+    // Un Iterator es un objeto que permite recorrer una colección
     // elemento por elemento, sin necesidad de acceder directamente
     // a las posiciones del arreglo.
-    // 
+    //
     // En este caso, el Iterator permitirá recorrer los elementos
     // guardados en nuestra lista ArrayList usando un ciclo for-each,
     // por ejemplo:
     //
     // for(E elemento : lista) {
-    //     System.out.println(elemento);
+    // System.out.println(elemento);
     // }
     //
     // Para que esto funcione, la clase debe proporcionar el método iterator().
