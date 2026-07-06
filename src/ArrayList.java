@@ -42,12 +42,18 @@ public class ArrayList<E> implements Lista<E> {
 
     // Agrega un elemento al final de la lista.
     @Override
+    public void agregarElemento(E e) {
+        agregarFinal(e);
+    }
+
+    // Agrega un elemento al final de la lista.
+    @Override
     public void agregarFinal(E e) {
 
         Object[] aux = null;
 
         // Si el arreglo ya casi esta lleno, se crea uno mas grande.
-        if (!(indice < datos.length - 1)) {
+        if (!(indice >= datos.length)) {
 
             // Nuevo arreglo con crecimiento del 50%.
             aux = new Object[datos.length + datos.length / 2];
@@ -69,10 +75,35 @@ public class ArrayList<E> implements Lista<E> {
         indice++;
     }
 
-    // Agrega un elemento al final de la lista.
+    // Agrega un elemento al inicio de la lista.
     @Override
-    public void agregarElemento(E e) {
-        agregarFinal(e);
+    public void agregarInicio(E e) {
+
+        Object[] auxobj = null;
+
+        // Si todavia hay espacio, recorre los elementos una posicion a la derecha.
+        if (indice < datos.length) {
+            System.arraycopy(datos, 0, datos, 1, indice + 1);
+        } else {
+
+            // Si no hay espacio, crea un arreglo mas grande.
+            auxobj = new Object[datos.length + datos.length / 2];
+
+            // Copia los elementos al nuevo arreglo desde la posicion 1.
+            System.arraycopy(datos, 0, auxobj, 1, datos.length);
+
+            // Limpia las referencias del arreglo anterior.
+            asegurarGC();
+
+            // El arreglo principal ahora apunta al arreglo nuevo.
+            datos = auxobj;
+        }
+
+        // Coloca el nuevo elemento al inicio.
+        datos[0] = e;
+
+        // Aumenta el contador de elementos.
+        indice++;
     }
 
     @Override
@@ -111,37 +142,6 @@ public class ArrayList<E> implements Lista<E> {
 
         datos[posicion] = e;
 
-        indice++;
-    }
-
-    // Agrega un elemento al inicio de la lista.
-    @Override
-    public void agregarInicio(E e) {
-
-        Object[] auxobj = null;
-
-        // Si todavia hay espacio, recorre los elementos una posicion a la derecha.
-        if (indice < datos.length - 1) {
-            System.arraycopy(datos, 0, datos, 1, indice + 1);
-        } else {
-
-            // Si no hay espacio, crea un arreglo mas grande.
-            auxobj = new Object[datos.length + datos.length / 2];
-
-            // Copia los elementos al nuevo arreglo desde la posicion 1.
-            System.arraycopy(datos, 0, auxobj, 1, datos.length);
-
-            // Limpia las referencias del arreglo anterior.
-            asegurarGC();
-
-            // El arreglo principal ahora apunta al arreglo nuevo.
-            datos = auxobj;
-        }
-
-        // Coloca el nuevo elemento al inicio.
-        datos[0] = e;
-
-        // Aumenta el contador de elementos.
         indice++;
     }
 
