@@ -120,9 +120,6 @@ public class ArrayList<E> implements Lista<E> {
 
         Object[] auxobj = null;
 
-        // Imprime el numero actual de elementos.
-        System.out.println(indice);
-
         // Si todavia hay espacio, recorre los elementos una posicion a la derecha.
         if (indice < datos.length - 1) {
             System.arraycopy(datos, 0, datos, 1, indice + 1);
