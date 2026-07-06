@@ -173,6 +173,31 @@ public class ArrayList<E> implements Lista<E> {
         return elemento;
     }
 
+    @Override
+    public E eliminarElementoFinal() {
+
+        if (esVacia()) {
+            throw new IllegalStateException("La lista esta vacia");
+        }
+
+        return eliminarElementoPosicion(indice - 1);
+    }
+
+    @Override
+    public E eliminarElementoInicio() {
+
+        if (esVacia()) {
+            throw new IllegalStateException("La lista esta vacia");
+        }
+
+        return eliminarElementoPosicion(0);
+    }
+
+    @Override
+    public E eliminarElemento() {
+        return eliminarElementoFinal();
+    }
+
     // Indica si la lista esta vacia.
     @Override
     public boolean esVacia() {
